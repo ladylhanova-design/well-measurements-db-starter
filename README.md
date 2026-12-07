@@ -82,14 +82,14 @@
 По чек-листу пункт 10 допускает **два варианта**: витрина Кимбалла ИЛИ обмен схемой с напарником. Реализованы **оба**.
 
 ### A. Витрина Кимбалла (`frac_mart`)
-- **Факт:** `fact_well_repair` — 420 завершённых ремонтов.
-- **Измерения:** `dim_date`, `dim_repair_type`, `dim_field` (**SCD-2**).
-- **SCD-2 в действии:** `SYN-FLD-001` имеет две версии — `2023-01-01 → 2025-01-01` и `2025-01-01 → NULL` (`is_current = true`).
-- **Функция:** `fn_apply_field_scd2_change`.
+
+Реализована в рамках домена ремонтов (проект напарника). Факт `fact_well_repair`, измерения `dim_date`, `dim_repair_type`, `dim_field` с **SCD-2**. Демонстрация: `SYN-FLD-001` имеет две версии.
 
 ### B. Интеграция двух доменов
-- `v_partner_1_well_crosswalk` — 100 сопоставленных скважин по `field_code + well_code`.
-- `v_repair_with_partner_well_measurements` — 420 ремонтов + последняя корректная сессия за 90 дней.
+
+**Моя часть.** Три представления в `frac_mart`:
+- `v_partner_1_well_crosswalk` — сопоставление скважин по `field_code + well_code`;
+- `v_repair_with_partner_well_measurements` — ремонт + последний замер за 90 дней;
 - `v_quarterly_repairs_with_well_measurements` — квартальная агрегация.
 
 ## 11. Структура репозитория и запуск
