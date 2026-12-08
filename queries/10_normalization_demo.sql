@@ -35,6 +35,18 @@ WHERE parameter_name = 'Дебит нефти';
 -- Ожидаемо: 4 300 копий.
 
 -- =========================================================
+-- ЧАСТЬ 1.5. Аномалия 1НФ: ФИО оператора одной строкой
+-- =========================================================
+-- В плоской таблице ФИО хранится одной строкой — нарушение 1НФ.
+SELECT DISTINCT operator_full_name
+FROM partner_1.well_measurement_flat
+LIMIT 5;
+
+-- В нормализованной модели — три атомарных поля:
+SELECT operator_id, last_name, first_name, middle_name
+FROM partner_1.measurement_operator
+ORDER BY operator_id LIMIT 5;
+-- =========================================================
 -- ЧАСТЬ 2. Аномалия ВСТАВКИ
 -- =========================================================
 INSERT INTO partner_1.well_measurement_flat
