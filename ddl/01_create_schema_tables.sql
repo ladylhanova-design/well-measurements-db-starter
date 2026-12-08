@@ -28,7 +28,7 @@ CREATE TABLE IF NOT EXISTS partner_1.source_well (
         ON UPDATE CASCADE ON DELETE RESTRICT,
     CONSTRAINT uq_p1_well_field_code UNIQUE (source_field_id, well_code),
     CONSTRAINT ck_p1_well_type CHECK (well_type IN ('production','injection','observation')),
-    CONSTRAINT ck_p1_well_status CHECK (well_status IN ('active','suspended','abandoned','under_repair')),
+    CONSTRAINT ck_p1_well_status CHECK (well_status IN ('planned','active','suspended','abandoned','under_repair')),
     CONSTRAINT ck_p1_well_depth CHECK (design_depth_m IS NULL OR design_depth_m > 0)
 );
 
